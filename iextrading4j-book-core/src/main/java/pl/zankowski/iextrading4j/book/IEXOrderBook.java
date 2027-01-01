@@ -1,11 +1,10 @@
 package pl.zankowski.iextrading4j.book;
 
-import pl.zankowski.iextrading4j.book.api.OrderBook;
-import pl.zankowski.iextrading4j.book.api.PriceLevel;
-import pl.zankowski.iextrading4j.hist.deep.trading.message.IEXPriceLevelUpdateMessage;
-
 import java.util.Comparator;
 import java.util.List;
+import pl.zankowski.iextrading4j.book.api.OrderBook;
+import pl.zankowski.iextrading4j.book.api.PriceLevel;
+import pl.zankowski.iextrading4j.hist.deep.trading.IEXPriceLevelUpdateMessage;
 
 public class IEXOrderBook implements OrderBook {
 
@@ -21,7 +20,7 @@ public class IEXOrderBook implements OrderBook {
     }
 
     public void priceLevelUpdate(final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage) {
-        switch (iexPriceLevelUpdateMessage.getIexMessageType()) {
+        switch (iexPriceLevelUpdateMessage.getMessageType()) {
             case PRICE_LEVEL_UPDATE_SELL:
                 askSide.priceLevelUpdate(iexPriceLevelUpdateMessage);
                 break;

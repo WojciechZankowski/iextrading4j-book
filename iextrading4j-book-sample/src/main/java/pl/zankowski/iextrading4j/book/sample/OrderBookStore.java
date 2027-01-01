@@ -1,10 +1,9 @@
 package pl.zankowski.iextrading4j.book.sample;
 
-import pl.zankowski.iextrading4j.book.IEXOrderBook;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import pl.zankowski.iextrading4j.book.IEXOrderBook;
 
 public class OrderBookStore {
 
@@ -17,5 +16,4 @@ public class OrderBookStore {
     public void updateOrderBook(IEXOrderBook iexOrderBook) {
         orderBookMap.put(iexOrderBook.getSymbol(), iexOrderBook);
     }
-
 }

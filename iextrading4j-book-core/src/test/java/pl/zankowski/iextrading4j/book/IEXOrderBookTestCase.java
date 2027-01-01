@@ -1,15 +1,15 @@
 package pl.zankowski.iextrading4j.book;
 
-import org.junit.Before;
-import org.junit.Test;
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.book.api.PriceLevel;
 import pl.zankowski.iextrading4j.book.builder.IEXPriceLevelUpdateMessageDataBuilder;
 import pl.zankowski.iextrading4j.hist.api.IEXMessageType;
 import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
 import pl.zankowski.iextrading4j.hist.deep.trading.field.IEXEventFlag;
-import pl.zankowski.iextrading4j.hist.deep.trading.message.IEXPriceLevelUpdateMessage;
-
-import static org.assertj.core.api.Assertions.assertThat;
+import pl.zankowski.iextrading4j.hist.deep.trading.IEXPriceLevelUpdateMessage;
 
 /**
  * <pre>
@@ -40,7 +40,7 @@ public class IEXOrderBookTestCase {
     private final String SYMBOL = "ZIEXT";
     private IEXOrderBook orderBook;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         orderBook = new IEXOrderBook(SYMBOL);
     }
@@ -165,5 +165,4 @@ public class IEXOrderBookTestCase {
     private void printOrderBook() {
         System.out.println(orderBook.toString());
     }
-
 }

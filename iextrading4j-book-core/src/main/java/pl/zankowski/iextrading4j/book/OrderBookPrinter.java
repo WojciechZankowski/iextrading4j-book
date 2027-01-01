@@ -1,12 +1,11 @@
 package pl.zankowski.iextrading4j.book;
 
-import pl.zankowski.iextrading4j.book.api.OrderBook;
-import pl.zankowski.iextrading4j.book.api.PriceLevel;
-import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
-
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import pl.zankowski.iextrading4j.book.api.OrderBook;
+import pl.zankowski.iextrading4j.book.api.PriceLevel;
+import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
 
 class OrderBookPrinter {
 
@@ -36,13 +35,18 @@ class OrderBookPrinter {
         return prepareBook(maxSize, orderBook.getSymbol(), bids.iterator(), asks.iterator());
     }
 
-    private static String prepareBook(final int maxSize, final String symbol, final Iterator<String> bidStringIterator,
+    private static String prepareBook(
+            final int maxSize,
+            final String symbol,
+            final Iterator<String> bidStringIterator,
             final Iterator<String> askStringIterator) {
         final StringBuilder finalBook = new StringBuilder()
                 .append("Order Book: " + symbol + " \n")
                 .append(BID_HEADER)
                 .append(fillWith("", maxSize - BID_HEADER.length(), ' '))
-                .append("| ").append(ASK_HEADER).append("\n")
+                .append("| ")
+                .append(ASK_HEADER)
+                .append("\n")
                 .append(fillWith("", maxSize, '-'))
                 .append("+")
                 .append(fillWith("", maxSize, '-'))
@@ -84,5 +88,4 @@ class OrderBookPrinter {
     private static String printPrice(final IEXPrice iexPrice) {
         return iexPrice.toString();
     }
-
 }

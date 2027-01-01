@@ -1,17 +1,17 @@
 package pl.zankowski.iextrading4j.book;
 
-import org.junit.Test;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThat;
+import static pl.zankowski.iextrading4j.book.builder.IEXPriceLevelUpdateMessageDataBuilder.anIEXPriceLevelUpdateMessage;
+import static pl.zankowski.iextrading4j.book.builder.IEXPriceLevelUpdateMessageDataBuilder.defaultIEXPriceLevelUpdateMessage;
+
+import java.util.List;
+import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.book.api.PriceLevel;
 import pl.zankowski.iextrading4j.hist.api.IEXMessageType;
 import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
 import pl.zankowski.iextrading4j.hist.deep.trading.field.IEXEventFlag;
-import pl.zankowski.iextrading4j.hist.deep.trading.message.IEXPriceLevelUpdateMessage;
-
-import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static pl.zankowski.iextrading4j.book.builder.IEXPriceLevelUpdateMessageDataBuilder.anIEXPriceLevelUpdateMessage;
-import static pl.zankowski.iextrading4j.book.builder.IEXPriceLevelUpdateMessageDataBuilder.defaultIEXPriceLevelUpdateMessage;
+import pl.zankowski.iextrading4j.hist.deep.trading.IEXPriceLevelUpdateMessage;
 
 public class IEXOrderBookTest {
 
@@ -30,14 +30,15 @@ public class IEXOrderBookTest {
         final PriceLevel priceLevel = bidPriceLevels.get(0);
         assertThat(priceLevel.getTimestamp()).isEqualTo(iexPriceLevelUpdateMessage.getTimestamp());
         assertThat(priceLevel.getSize()).isEqualTo(iexPriceLevelUpdateMessage.getSize());
-        assertThat(priceLevel.getPrice()).isEqualTo(iexPriceLevelUpdateMessage.getIexPrice());
+        assertThat(priceLevel.getPrice()).isEqualTo(iexPriceLevelUpdateMessage.getPrice());
         assertThat(orderBook.getAskLevels()).isEmpty();
     }
 
     @Test
     public void shouldSuccessfullyAddAskQuote() {
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage = anIEXPriceLevelUpdateMessage()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL).build();
+                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .build();
         final IEXOrderBook orderBook = new IEXOrderBook(TEST_SYMBOL);
 
         orderBook.priceLevelUpdate(iexPriceLevelUpdateMessage);
@@ -48,14 +49,16 @@ public class IEXOrderBookTest {
         final PriceLevel priceLevel = askPriceLevels.get(0);
         assertThat(priceLevel.getTimestamp()).isEqualTo(iexPriceLevelUpdateMessage.getTimestamp());
         assertThat(priceLevel.getSize()).isEqualTo(iexPriceLevelUpdateMessage.getSize());
-        assertThat(priceLevel.getPrice()).isEqualTo(iexPriceLevelUpdateMessage.getIexPrice());
+        assertThat(priceLevel.getPrice()).isEqualTo(iexPriceLevelUpdateMessage.getPrice());
         assertThat(orderBook.getBidLevels()).isEmpty();
     }
 
     @Test
     public void shouldAddBidPriceLevelToQueueAndProcessItLater() {
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_1 = anIEXPriceLevelUpdateMessage()
-                .withIEXPrice(new IEXPrice(17534L)).withIEXEventFlag(IEXEventFlag.ORDER_BOOK_IS_PROCESSING_EVENT).build();
+                .withIEXPrice(new IEXPrice(17534L))
+                .withIEXEventFlag(IEXEventFlag.ORDER_BOOK_IS_PROCESSING_EVENT)
+                .build();
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_2 = defaultIEXPriceLevelUpdateMessage();
         final IEXOrderBook orderBook = new IEXOrderBook(TEST_SYMBOL);
 
@@ -66,17 +69,20 @@ public class IEXOrderBookTest {
         assertThat(orderBook.getBidLevels()).hasSize(2);
 
         final List<PriceLevel> bidPriceLevels = orderBook.getBidLevels();
-        assertThat(bidPriceLevels.get(0).getPrice()).isEqualTo(iexPriceLevelUpdateMessage_1.getIexPrice());
-        assertThat(bidPriceLevels.get(1).getPrice()).isEqualTo(iexPriceLevelUpdateMessage_2.getIexPrice());
+        assertThat(bidPriceLevels.get(0).getPrice()).isEqualTo(iexPriceLevelUpdateMessage_1.getPrice());
+        assertThat(bidPriceLevels.get(1).getPrice()).isEqualTo(iexPriceLevelUpdateMessage_2.getPrice());
     }
 
     @Test
     public void shouldAddAskPriceLevelToQueueAndProcessItLater() {
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_1 = anIEXPriceLevelUpdateMessage()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL).withIEXPrice(new IEXPrice(17534L))
-                .withIEXEventFlag(IEXEventFlag.ORDER_BOOK_IS_PROCESSING_EVENT).build();
+                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .withIEXPrice(new IEXPrice(17534L))
+                .withIEXEventFlag(IEXEventFlag.ORDER_BOOK_IS_PROCESSING_EVENT)
+                .build();
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_2 = anIEXPriceLevelUpdateMessage()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL).build();
+                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .build();
         final IEXOrderBook orderBook = new IEXOrderBook(TEST_SYMBOL);
 
         orderBook.priceLevelUpdate(iexPriceLevelUpdateMessage_1);
@@ -86,13 +92,14 @@ public class IEXOrderBookTest {
         assertThat(orderBook.getAskLevels()).hasSize(2);
 
         final List<PriceLevel> askPriceLevels = orderBook.getAskLevels();
-        assertThat(askPriceLevels.get(0).getPrice()).isEqualTo(iexPriceLevelUpdateMessage_2.getIexPrice());
-        assertThat(askPriceLevels.get(1).getPrice()).isEqualTo(iexPriceLevelUpdateMessage_1.getIexPrice());
+        assertThat(askPriceLevels.get(0).getPrice()).isEqualTo(iexPriceLevelUpdateMessage_2.getPrice());
+        assertThat(askPriceLevels.get(1).getPrice()).isEqualTo(iexPriceLevelUpdateMessage_1.getPrice());
     }
 
     @Test
     public void shouldUpdateBidPriceLevel() {
-        final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_1 = anIEXPriceLevelUpdateMessage().withSize(200).build();
+        final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_1 =
+                anIEXPriceLevelUpdateMessage().withSize(200).build();
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_2 = defaultIEXPriceLevelUpdateMessage();
         final IEXOrderBook orderBook = new IEXOrderBook(TEST_SYMBOL);
 
@@ -106,9 +113,12 @@ public class IEXOrderBookTest {
     @Test
     public void shouldUpdateAskPriceLevel() {
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_1 = anIEXPriceLevelUpdateMessage()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL).withSize(200).build();
+                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .withSize(200)
+                .build();
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_2 = anIEXPriceLevelUpdateMessage()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL).build();
+                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .build();
         final IEXOrderBook orderBook = new IEXOrderBook(TEST_SYMBOL);
 
         orderBook.priceLevelUpdate(iexPriceLevelUpdateMessage_1);
@@ -120,8 +130,10 @@ public class IEXOrderBookTest {
 
     @Test
     public void shouldRemoveBidPriceLevel() {
-        final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_1 = anIEXPriceLevelUpdateMessage().withSize(200).build();
-        final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_2 = anIEXPriceLevelUpdateMessage().withSize(0).build();
+        final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_1 =
+                anIEXPriceLevelUpdateMessage().withSize(200).build();
+        final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_2 =
+                anIEXPriceLevelUpdateMessage().withSize(0).build();
         final IEXOrderBook orderBook = new IEXOrderBook(TEST_SYMBOL);
 
         orderBook.priceLevelUpdate(iexPriceLevelUpdateMessage_1);
@@ -134,9 +146,13 @@ public class IEXOrderBookTest {
     @Test
     public void shouldRemoveAskPriceLevel() {
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_1 = anIEXPriceLevelUpdateMessage()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL).withSize(200).build();
+                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .withSize(200)
+                .build();
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage_2 = anIEXPriceLevelUpdateMessage()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL).withSize(0).build();
+                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .withSize(0)
+                .build();
         final IEXOrderBook orderBook = new IEXOrderBook(TEST_SYMBOL);
 
         orderBook.priceLevelUpdate(iexPriceLevelUpdateMessage_1);
@@ -149,7 +165,8 @@ public class IEXOrderBookTest {
     @Test
     public void shouldSuccessfullyReturnBestAsk() {
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage = anIEXPriceLevelUpdateMessage()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL).build();
+                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .build();
         final IEXOrderBook orderBook = new IEXOrderBook(TEST_SYMBOL);
 
         orderBook.priceLevelUpdate(iexPriceLevelUpdateMessage);
@@ -157,7 +174,7 @@ public class IEXOrderBookTest {
         final PriceLevel priceLevel = orderBook.getBestAskOffer();
         assertThat(priceLevel.getTimestamp()).isEqualTo(iexPriceLevelUpdateMessage.getTimestamp());
         assertThat(priceLevel.getSize()).isEqualTo(iexPriceLevelUpdateMessage.getSize());
-        assertThat(priceLevel.getPrice()).isEqualTo(iexPriceLevelUpdateMessage.getIexPrice());
+        assertThat(priceLevel.getPrice()).isEqualTo(iexPriceLevelUpdateMessage.getPrice());
         assertThat(orderBook.getBidLevels()).isEmpty();
     }
 
@@ -171,28 +188,24 @@ public class IEXOrderBookTest {
         final PriceLevel priceLevel = orderBook.getBestBidOffer();
         assertThat(priceLevel.getTimestamp()).isEqualTo(iexPriceLevelUpdateMessage.getTimestamp());
         assertThat(priceLevel.getSize()).isEqualTo(iexPriceLevelUpdateMessage.getSize());
-        assertThat(priceLevel.getPrice()).isEqualTo(iexPriceLevelUpdateMessage.getIexPrice());
+        assertThat(priceLevel.getPrice()).isEqualTo(iexPriceLevelUpdateMessage.getPrice());
         assertThat(orderBook.getAskLevels()).isEmpty();
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void shouldThrowExceptionForUnknownMessageType() {
         final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage = anIEXPriceLevelUpdateMessage()
                 .withIEXMessageType(IEXMessageType.OPERATIONAL_HALT_STATUS)
                 .build();
         final IEXOrderBook orderBook = new IEXOrderBook(TEST_SYMBOL);
 
-        orderBook.priceLevelUpdate(iexPriceLevelUpdateMessage);
+        assertThatThrownBy(() -> orderBook.priceLevelUpdate(iexPriceLevelUpdateMessage))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void shouldThrowAnExceptionForUnknownEventFlag() {
-        final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage = anIEXPriceLevelUpdateMessage()
-                .withIEXEventFlag(null)
-                .build();
-        final IEXOrderBook orderBook = new IEXOrderBook(TEST_SYMBOL);
-
-        orderBook.priceLevelUpdate(iexPriceLevelUpdateMessage);
+        assertThatThrownBy(() -> anIEXPriceLevelUpdateMessage().withIEXEventFlag(null).build())
+                .isInstanceOf(IllegalArgumentException.class);
     }
-
 }

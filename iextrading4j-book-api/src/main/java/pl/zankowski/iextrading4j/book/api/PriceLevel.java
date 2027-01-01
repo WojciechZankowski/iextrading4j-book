@@ -1,8 +1,7 @@
 package pl.zankowski.iextrading4j.book.api;
 
-import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
-
 import java.util.Objects;
+import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
 
 public class PriceLevel {
 
@@ -11,11 +10,7 @@ public class PriceLevel {
     private final IEXPrice price;
     private final int size;
 
-    public PriceLevel(
-            final String symbol,
-            final long timestamp,
-            final IEXPrice price,
-            final int size) {
+    public PriceLevel(final String symbol, final long timestamp, final IEXPrice price, final int size) {
         this.symbol = symbol;
         this.timestamp = timestamp;
         this.price = price;
@@ -43,10 +38,10 @@ public class PriceLevel {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         PriceLevel that = (PriceLevel) o;
-        return timestamp == that.timestamp &&
-                size == that.size &&
-                Objects.equals(symbol, that.symbol) &&
-                Objects.equals(price, that.price);
+        return timestamp == that.timestamp
+                && size == that.size
+                && Objects.equals(symbol, that.symbol)
+                && Objects.equals(price, that.price);
     }
 
     @Override
@@ -56,11 +51,10 @@ public class PriceLevel {
 
     @Override
     public String toString() {
-        return "PriceLevel{" +
-                "symbol='" + symbol + '\'' +
-                ", timestamp=" + timestamp +
-                ", price=" + price +
-                ", size=" + size +
-                '}';
+        return "PriceLevel{" + "symbol='"
+                + symbol + '\'' + ", timestamp="
+                + timestamp + ", price="
+                + price + ", size="
+                + size + '}';
     }
 }
