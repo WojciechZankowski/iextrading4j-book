@@ -1,5 +1,6 @@
 package pl.zankowski.iextrading4j.book.sample;
 
+import java.io.IOException;
 import org.pcap4j.core.NotOpenException;
 import org.pcap4j.core.PacketListener;
 import org.pcap4j.core.PcapHandle;
@@ -7,18 +8,16 @@ import org.pcap4j.core.PcapNativeException;
 import org.pcap4j.core.Pcaps;
 import org.pcap4j.packet.Packet;
 import pl.zankowski.iextrading4j.book.IEXOrderBook;
-import pl.zankowski.iextrading4j.hist.api.message.IEXMessage;
-import pl.zankowski.iextrading4j.hist.api.message.IEXSegment;
-import pl.zankowski.iextrading4j.hist.deep.IEXDEEPMessageBlock;
-import pl.zankowski.iextrading4j.hist.deep.trading.message.IEXPriceLevelUpdateMessage;
-
-import java.io.IOException;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.equities.deep.DeepMessageBlock;
+import pl.zankowski.iextrading4j.hist.equities.deep.trading.PriceLevelUpdateMessage;
 
 public class OrderBookSample {
 
     private final OrderBookStore orderBookStore = new OrderBookStore();
 
-    public static void main(String[] args) throws IOException, PcapNativeException, InterruptedException, NotOpenException {
+    public static void main(String[] args)
+            throws IOException, PcapNativeException, InterruptedException, NotOpenException {
         final OrderBookSample orderBookSample = new OrderBookSample();
         orderBookSample.readDEEPSample();
     }
@@ -29,15 +28,17 @@ public class OrderBookSample {
         handle.loop(-1, new PacketListener() {
             @Override
             public void gotPacket(Packet packet) {
-                final byte[] data = packet.getPayload().getPayload().getPayload().getRawData();
-                final IEXSegment block = IEXDEEPMessageBlock.createIEXSegment(data);
+                final byte[] data =
+                        packet.getPayload().getPayload().getPayload().getRawData();
+                final DeepMessageBlock block = DeepMessageBlock.createIEXSegment(data);
 
-                for (final IEXMessage iexMessage : block.getMessages()) {
-                    if (iexMessage instanceof IEXPriceLevelUpdateMessage) {
-                        final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage = (IEXPriceLevelUpdateMessage) iexMessage;
-                        final IEXOrderBook iexOrderBook = orderBookStore.getOrderBook(iexPriceLevelUpdateMessage.getSymbol())
-                                .orElseGet(() -> new IEXOrderBook(iexPriceLevelUpdateMessage.getSymbol()));
-                        iexOrderBook.priceLevelUpdate(iexPriceLevelUpdateMessage);
+                for (final DeepMessage iexMessage : block.getMessages()) {
+                    if (iexMessage instanceof PriceLevelUpdateMessage) {
+                        final PriceLevelUpdateMessage priceLevelUpdateMessage = (PriceLevelUpdateMessage) iexMessage;
+                        final IEXOrderBook iexOrderBook = orderBookStore
+                                .getOrderBook(priceLevelUpdateMessage.getSymbol())
+                                .orElseGet(() -> new IEXOrderBook(priceLevelUpdateMessage.getSymbol()));
+                        iexOrderBook.priceLevelUpdate(priceLevelUpdateMessage);
                         orderBookStore.updateOrderBook(iexOrderBook);
 
                         if (iexOrderBook.getSymbol().equals("AAPL")) {
@@ -48,8 +49,6 @@ public class OrderBookSample {
             }
         });
 
-
         handle.close();
     }
-
 }

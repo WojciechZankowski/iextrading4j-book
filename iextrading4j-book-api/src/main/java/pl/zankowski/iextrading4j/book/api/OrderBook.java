@@ -13,5 +13,4 @@ public interface OrderBook {
     PriceLevel getBestAskOffer();
 
     PriceLevel getBestBidOffer();
-
 }

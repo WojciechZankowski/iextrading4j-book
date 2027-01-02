@@ -22,14 +22,14 @@
 
         <dependency>
             <groupId>pl.zankowski</groupId>
-            <artifactId>iextrading4j-hist-deep</artifactId>
+            <artifactId>iextrading4j-hist-equities</artifactId>
         </dependency>
 
         <!-- Tests -->
 
         <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
 

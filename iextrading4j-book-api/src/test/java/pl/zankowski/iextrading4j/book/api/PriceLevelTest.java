@@ -1,10 +1,10 @@
 package pl.zankowski.iextrading4j.book.api;
 
-import org.junit.Test;
-import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static pl.zankowski.iextrading4j.book.api.PriceLevelDataBuilder.defaultPriceLevel;
+
+import org.junit.jupiter.api.Test;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
 
 public class PriceLevelTest {
 
@@ -12,7 +12,7 @@ public class PriceLevelTest {
     public void shouldSuccessfullyCreatePriceLevelInstance() {
         final String symbol = "IBM";
         final long timestamp = 123456789L;
-        final IEXPrice price = new IEXPrice(12345);
+        final Price price = new Price(12345);
         final int size = 100;
 
         PriceLevel priceLevel = new PriceLevel(symbol, timestamp, price, size);
@@ -31,5 +31,4 @@ public class PriceLevelTest {
         assertThat(priceLevel_1).isEqualTo(priceLevel_2);
         assertThat(priceLevel_1.hashCode()).isEqualTo(priceLevel_2.hashCode());
     }
-
 }

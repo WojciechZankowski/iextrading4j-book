@@ -19,7 +19,8 @@ The following guidelines for contribution should be followed if you want to subm
 	* Create a branch based on master; `git branch
 	fix/master/my_contribution master` then checkout the new branch with `git
 	checkout fix/master/my_contribution`.  Please avoid working directly on the `master` branch.
-* Make sure you stick to the coding style that is used already.
+* Format Java code with `mvn spotless:apply` and check it with `mvn spotless:check`.
+  Spotless requires Maven to run on JDK 11 or later; the library still targets Java 8.
 * Make use of the `.editorconfig`-file if provided with the repository.
 * Make commits of logical units and describe them properly.
 * Check for unnecessary whitespace with `git diff --check` before committing.

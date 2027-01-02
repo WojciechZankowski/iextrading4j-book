@@ -44,16 +44,24 @@
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
 
-        <maven.compiler.plugin>3.6.1</maven.compiler.plugin>
-        <maven.gpg.plugin>1.6</maven.gpg.plugin>
-        <maven.source.plugin>3.0.1</maven.source.plugin>
-        <maven.jar.plugin>3.0.2</maven.jar.plugin>
-        <maven.javadoc.plugin>2.10.4</maven.javadoc.plugin>
-        <nexus.staging.maven.plugin>1.6.8</nexus.staging.maven.plugin>
-        <maven.clean.plugin>3.0.0</maven.clean.plugin>
-        <jacoco.maven.plugin>0.8.2</jacoco.maven.plugin>
-        <junit.version>4.13.2</junit.version>
-        <assertj.version>3.19.0</assertj.version>
+        <maven.compiler.plugin>3.16.0</maven.compiler.plugin>
+        <maven.surefire.plugin>3.7.0</maven.surefire.plugin>
+        <maven.gpg.plugin>3.2.8</maven.gpg.plugin>
+        <maven.source.plugin>3.5.0</maven.source.plugin>
+        <maven.jar.plugin>3.5.1</maven.jar.plugin>
+        <maven.javadoc.plugin>3.12.0</maven.javadoc.plugin>
+        <nexus.staging.maven.plugin>1.7.0</nexus.staging.maven.plugin>
+        <maven.clean.plugin>3.5.0</maven.clean.plugin>
+        <jacoco.maven.plugin>0.8.16</jacoco.maven.plugin>
+        <junit.jupiter.version>5.14.5</junit.jupiter.version>
+        <mockito.version>4.11.0</mockito.version>
+        <spotless.maven.plugin>2.46.1</spotless.maven.plugin>
+        <palantir.java.format.version>2.39.0</palantir.java.format.version>
+        <assertj.version>3.27.7</assertj.version>
+        <pcap4j.version>1.8.2</pcap4j.version>
+        <logback.version>1.3.16</logback.version>
+        <slf4j.version>2.0.20</slf4j.version>
+        <iextrading4j.hist.version>2.0.0-SNAPSHOT</iextrading4j.hist.version>
     </properties>
 
     <dependencyManagement>
@@ -61,13 +69,37 @@
             <dependency>
                 <groupId>pl.zankowski</groupId>
                 <artifactId>iextrading4j-hist-api</artifactId>
-                <version>1.0.0</version>
+                <version>${iextrading4j.hist.version}</version>
             </dependency>
 
             <dependency>
                 <groupId>pl.zankowski</groupId>
-                <artifactId>iextrading4j-hist-deep</artifactId>
-                <version>1.0.0</version>
+                <artifactId>iextrading4j-hist-equities</artifactId>
+                <version>${iextrading4j.hist.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.pcap4j</groupId>
+                <artifactId>pcap4j-core</artifactId>
+                <version>${pcap4j.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.pcap4j</groupId>
+                <artifactId>pcap4j-packetfactory-static</artifactId>
+                <version>${pcap4j.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-classic</artifactId>
+                <version>${logback.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>${slf4j.version}</version>
             </dependency>
 
             <dependency>
@@ -83,16 +115,16 @@
             </dependency>
 
             <dependency>
-                <groupId>junit</groupId>
-                <artifactId>junit</artifactId>
-                <version>${junit.version}</version>
+                <groupId>org.junit.jupiter</groupId>
+                <artifactId>junit-jupiter</artifactId>
+                <version>${junit.jupiter.version}</version>
                 <scope>test</scope>
             </dependency>
 
             <dependency>
                 <groupId>org.mockito</groupId>
                 <artifactId>mockito-core</artifactId>
-                <version>2.7.17</version>
+                <version>${mockito.version}</version>
                 <scope>test</scope>
             </dependency>
 
@@ -116,6 +148,12 @@
                         <source>${maven.compiler.source}</source>
                         <target>${maven.compiler.target}</target>
                     </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${maven.surefire.plugin}</version>
                 </plugin>
 
                 <plugin>
@@ -162,6 +200,7 @@
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-gpg-plugin</artifactId>
+                    <version>${maven.gpg.plugin}</version>
                     <executions>
                         <execution>
                             <id>sign-artifacts</id>
@@ -176,6 +215,7 @@
                 <plugin>
                     <groupId>org.sonatype.plugins</groupId>
                     <artifactId>nexus-staging-maven-plugin</artifactId>
+                    <version>${nexus.staging.maven.plugin}</version>
                     <extensions>true</extensions>
                     <configuration>
                         <serverId>ossrh</serverId>
@@ -205,6 +245,27 @@
                 </plugin>
             </plugins>
         </pluginManagement>
+        <plugins>
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>${spotless.maven.plugin}</version>
+                <configuration>
+                    <java>
+                        <palantirJavaFormat>
+                            <version>${palantir.java.format.version}</version>
+                        </palantirJavaFormat>
+                    </java>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
     </build>
 
     <profiles>
