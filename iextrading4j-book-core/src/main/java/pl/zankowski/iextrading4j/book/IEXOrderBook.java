@@ -4,7 +4,8 @@ import java.util.Comparator;
 import java.util.List;
 import pl.zankowski.iextrading4j.book.api.OrderBook;
 import pl.zankowski.iextrading4j.book.api.PriceLevel;
-import pl.zankowski.iextrading4j.hist.deep.trading.IEXPriceLevelUpdateMessage;
+import pl.zankowski.iextrading4j.hist.equities.deep.DeepMessageType;
+import pl.zankowski.iextrading4j.hist.equities.deep.trading.PriceLevelUpdateMessage;
 
 public class IEXOrderBook implements OrderBook {
 
@@ -19,16 +20,13 @@ public class IEXOrderBook implements OrderBook {
         this.askSide = new BookSide(Comparator.naturalOrder());
     }
 
-    public void priceLevelUpdate(final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage) {
-        switch (iexPriceLevelUpdateMessage.getMessageType()) {
-            case PRICE_LEVEL_UPDATE_SELL:
-                askSide.priceLevelUpdate(iexPriceLevelUpdateMessage);
-                break;
-            case PRICE_LEVEL_UPDATE_BUY:
-                bidSide.priceLevelUpdate(iexPriceLevelUpdateMessage);
-                break;
-            default:
-                throw new IllegalArgumentException("Unknown Price Level Update type. Cannot process.");
+    public void priceLevelUpdate(final PriceLevelUpdateMessage priceLevelUpdateMessage) {
+        if (priceLevelUpdateMessage.getMessageType() == DeepMessageType.PRICE_LEVEL_UPDATE_SELL) {
+            askSide.priceLevelUpdate(priceLevelUpdateMessage);
+        } else if (priceLevelUpdateMessage.getMessageType() == DeepMessageType.PRICE_LEVEL_UPDATE_BUY) {
+            bidSide.priceLevelUpdate(priceLevelUpdateMessage);
+        } else {
+            throw new IllegalArgumentException("Unknown Price Level Update type. Cannot process.");
         }
     }
 

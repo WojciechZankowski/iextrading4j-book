@@ -7,25 +7,25 @@ import java.util.List;
 import java.util.Queue;
 import java.util.TreeMap;
 import pl.zankowski.iextrading4j.book.api.PriceLevel;
-import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
-import pl.zankowski.iextrading4j.hist.deep.trading.field.IEXEventFlag;
-import pl.zankowski.iextrading4j.hist.deep.trading.IEXPriceLevelUpdateMessage;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
+import pl.zankowski.iextrading4j.hist.equities.deep.trading.PriceLevelUpdateMessage;
+import pl.zankowski.iextrading4j.hist.equities.deep.trading.field.EventFlag;
 
 class BookSide {
 
-    private final TreeMap<IEXPrice, PriceLevel> offers;
+    private final TreeMap<Price, PriceLevel> offers;
     private final Queue<PriceLevel> queue = new LinkedList<>();
 
-    BookSide(final Comparator<IEXPrice> comparator) {
+    BookSide(final Comparator<Price> comparator) {
         this.offers = new TreeMap<>(comparator);
     }
 
-    void priceLevelUpdate(final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage) {
-        if (iexPriceLevelUpdateMessage.getEventFlag() == IEXEventFlag.EVENT_PROCESSING_COMPLETE) {
+    void priceLevelUpdate(final PriceLevelUpdateMessage priceLevelUpdateMessage) {
+        if (priceLevelUpdateMessage.getEventFlag() == EventFlag.EVENT_PROCESSING_COMPLETE) {
             drainPriceLevelQueue();
-            processPriceLevelToOffers(toPriceLevel(iexPriceLevelUpdateMessage));
-        } else if (iexPriceLevelUpdateMessage.getEventFlag() == IEXEventFlag.ORDER_BOOK_IS_PROCESSING_EVENT) {
-            addEventToQueue(iexPriceLevelUpdateMessage);
+            processPriceLevelToOffers(toPriceLevel(priceLevelUpdateMessage));
+        } else if (priceLevelUpdateMessage.getEventFlag() == EventFlag.ORDER_BOOK_IS_PROCESSING_EVENT) {
+            addEventToQueue(priceLevelUpdateMessage);
         } else {
             throw new IllegalArgumentException("Unknown Event Flag. Cannot process price level update");
         }
@@ -54,15 +54,15 @@ class BookSide {
         }
     }
 
-    private void addEventToQueue(final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage) {
-        queue.add(toPriceLevel(iexPriceLevelUpdateMessage));
+    private void addEventToQueue(final PriceLevelUpdateMessage priceLevelUpdateMessage) {
+        queue.add(toPriceLevel(priceLevelUpdateMessage));
     }
 
-    private PriceLevel toPriceLevel(final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage) {
+    private PriceLevel toPriceLevel(final PriceLevelUpdateMessage priceLevelUpdateMessage) {
         return new PriceLevel(
-                iexPriceLevelUpdateMessage.getSymbol(),
-                iexPriceLevelUpdateMessage.getTimestamp(),
-                iexPriceLevelUpdateMessage.getPrice(),
-                iexPriceLevelUpdateMessage.getSize());
+                priceLevelUpdateMessage.getSymbol(),
+                priceLevelUpdateMessage.getTimestamp(),
+                priceLevelUpdateMessage.getPrice(),
+                priceLevelUpdateMessage.getSize());
     }
 }

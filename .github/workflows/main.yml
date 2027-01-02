@@ -24,7 +24,7 @@ jobs:
       - name: Build with Maven
         run: mvn clean org.jacoco:jacoco-maven-plugin:prepare-agent package --file pom.xml
       - name: Analyze with SonarCloud
-        run: mvn -B verify sonar:sonar -Dsonar.projectKey=pl.zankowski:iextrading4j-book -Dsonar.organization=wojciechzankowski-github -Dsonar.host.url=https://sonarcloud.io -Dsonar.login=$SONAR_TOKEN
+        run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar -Dsonar.projectKey=pl.zankowski:iextrading4j-book -Dsonar.organization=wojciechzankowski-github -Dsonar.host.url=https://sonarcloud.io -Dsonar.login=$SONAR_TOKEN
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

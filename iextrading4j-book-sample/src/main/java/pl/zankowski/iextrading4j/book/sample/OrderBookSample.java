@@ -8,10 +8,9 @@ import org.pcap4j.core.PcapNativeException;
 import org.pcap4j.core.Pcaps;
 import org.pcap4j.packet.Packet;
 import pl.zankowski.iextrading4j.book.IEXOrderBook;
-import pl.zankowski.iextrading4j.hist.api.message.IEXMessage;
-import pl.zankowski.iextrading4j.hist.api.message.IEXSegment;
-import pl.zankowski.iextrading4j.hist.deep.IEXDEEPMessageBlock;
-import pl.zankowski.iextrading4j.hist.deep.trading.IEXPriceLevelUpdateMessage;
+import pl.zankowski.iextrading4j.hist.api.message.DeepMessage;
+import pl.zankowski.iextrading4j.hist.equities.deep.DeepMessageBlock;
+import pl.zankowski.iextrading4j.hist.equities.deep.trading.PriceLevelUpdateMessage;
 
 public class OrderBookSample {
 
@@ -31,16 +30,15 @@ public class OrderBookSample {
             public void gotPacket(Packet packet) {
                 final byte[] data =
                         packet.getPayload().getPayload().getPayload().getRawData();
-                final IEXSegment block = IEXDEEPMessageBlock.createIEXSegment(data);
+                final DeepMessageBlock block = DeepMessageBlock.createIEXSegment(data);
 
-                for (final IEXMessage iexMessage : block.getMessages()) {
-                    if (iexMessage instanceof IEXPriceLevelUpdateMessage) {
-                        final IEXPriceLevelUpdateMessage iexPriceLevelUpdateMessage =
-                                (IEXPriceLevelUpdateMessage) iexMessage;
+                for (final DeepMessage iexMessage : block.getMessages()) {
+                    if (iexMessage instanceof PriceLevelUpdateMessage) {
+                        final PriceLevelUpdateMessage priceLevelUpdateMessage = (PriceLevelUpdateMessage) iexMessage;
                         final IEXOrderBook iexOrderBook = orderBookStore
-                                .getOrderBook(iexPriceLevelUpdateMessage.getSymbol())
-                                .orElseGet(() -> new IEXOrderBook(iexPriceLevelUpdateMessage.getSymbol()));
-                        iexOrderBook.priceLevelUpdate(iexPriceLevelUpdateMessage);
+                                .getOrderBook(priceLevelUpdateMessage.getSymbol())
+                                .orElseGet(() -> new IEXOrderBook(priceLevelUpdateMessage.getSymbol()));
+                        iexOrderBook.priceLevelUpdate(priceLevelUpdateMessage);
                         orderBookStore.updateOrderBook(iexOrderBook);
 
                         if (iexOrderBook.getSymbol().equals("AAPL")) {

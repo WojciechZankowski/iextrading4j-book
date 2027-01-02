@@ -1,16 +1,16 @@
 package pl.zankowski.iextrading4j.book.api;
 
 import java.util.Objects;
-import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
 
 public class PriceLevel {
 
     private final String symbol;
     private final long timestamp;
-    private final IEXPrice price;
+    private final Price price;
     private final int size;
 
-    public PriceLevel(final String symbol, final long timestamp, final IEXPrice price, final int size) {
+    public PriceLevel(final String symbol, final long timestamp, final Price price, final int size) {
         this.symbol = symbol;
         this.timestamp = timestamp;
         this.price = price;
@@ -25,7 +25,7 @@ public class PriceLevel {
         return timestamp;
     }
 
-    public IEXPrice getPrice() {
+    public Price getPrice() {
         return price;
     }
 

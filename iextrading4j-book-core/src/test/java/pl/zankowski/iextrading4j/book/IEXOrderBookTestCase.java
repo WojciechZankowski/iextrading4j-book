@@ -6,10 +6,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pl.zankowski.iextrading4j.book.api.PriceLevel;
 import pl.zankowski.iextrading4j.book.builder.IEXPriceLevelUpdateMessageDataBuilder;
-import pl.zankowski.iextrading4j.hist.api.IEXMessageType;
-import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
-import pl.zankowski.iextrading4j.hist.deep.trading.field.IEXEventFlag;
-import pl.zankowski.iextrading4j.hist.deep.trading.IEXPriceLevelUpdateMessage;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
+import pl.zankowski.iextrading4j.hist.equities.deep.DeepMessageType;
+import pl.zankowski.iextrading4j.hist.equities.deep.trading.PriceLevelUpdateMessage;
+import pl.zankowski.iextrading4j.hist.equities.deep.trading.field.EventFlag;
 
 /**
  * <pre>
@@ -67,43 +67,43 @@ public class IEXOrderBookTestCase {
     }
 
     private void prepareInitialOrderBook() {
-        final IEXPriceLevelUpdateMessage firstAsk = new IEXPriceLevelUpdateMessageDataBuilder()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
-                .withIEXEventFlag(IEXEventFlag.EVENT_PROCESSING_COMPLETE)
+        final PriceLevelUpdateMessage firstAsk = new IEXPriceLevelUpdateMessageDataBuilder()
+                .withIEXMessageType(DeepMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .withIEXEventFlag(EventFlag.EVENT_PROCESSING_COMPLETE)
                 .withSymbol(SYMBOL)
-                .withIEXPrice(new IEXPrice(253000))
+                .withIEXPrice(new Price(253000))
                 .withSize(100)
                 .build();
-        final IEXPriceLevelUpdateMessage secondAsk = new IEXPriceLevelUpdateMessageDataBuilder()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
-                .withIEXEventFlag(IEXEventFlag.EVENT_PROCESSING_COMPLETE)
+        final PriceLevelUpdateMessage secondAsk = new IEXPriceLevelUpdateMessageDataBuilder()
+                .withIEXMessageType(DeepMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .withIEXEventFlag(EventFlag.EVENT_PROCESSING_COMPLETE)
                 .withSymbol(SYMBOL)
-                .withIEXPrice(new IEXPrice(252000))
+                .withIEXPrice(new Price(252000))
                 .withSize(100)
                 .build();
-        final IEXPriceLevelUpdateMessage thirdAsk = new IEXPriceLevelUpdateMessageDataBuilder()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
-                .withIEXEventFlag(IEXEventFlag.EVENT_PROCESSING_COMPLETE)
+        final PriceLevelUpdateMessage thirdAsk = new IEXPriceLevelUpdateMessageDataBuilder()
+                .withIEXMessageType(DeepMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .withIEXEventFlag(EventFlag.EVENT_PROCESSING_COMPLETE)
                 .withSymbol(SYMBOL)
-                .withIEXPrice(new IEXPrice(251000))
+                .withIEXPrice(new Price(251000))
                 .withSize(100)
                 .build();
         orderBook.priceLevelUpdate(firstAsk);
         orderBook.priceLevelUpdate(secondAsk);
         orderBook.priceLevelUpdate(thirdAsk);
 
-        final IEXPriceLevelUpdateMessage firstBid = new IEXPriceLevelUpdateMessageDataBuilder()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_BUY)
-                .withIEXEventFlag(IEXEventFlag.EVENT_PROCESSING_COMPLETE)
+        final PriceLevelUpdateMessage firstBid = new IEXPriceLevelUpdateMessageDataBuilder()
+                .withIEXMessageType(DeepMessageType.PRICE_LEVEL_UPDATE_BUY)
+                .withIEXEventFlag(EventFlag.EVENT_PROCESSING_COMPLETE)
                 .withSymbol(SYMBOL)
-                .withIEXPrice(new IEXPrice(250000))
+                .withIEXPrice(new Price(250000))
                 .withSize(100)
                 .build();
-        final IEXPriceLevelUpdateMessage secondBid = new IEXPriceLevelUpdateMessageDataBuilder()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_BUY)
-                .withIEXEventFlag(IEXEventFlag.EVENT_PROCESSING_COMPLETE)
+        final PriceLevelUpdateMessage secondBid = new IEXPriceLevelUpdateMessageDataBuilder()
+                .withIEXMessageType(DeepMessageType.PRICE_LEVEL_UPDATE_BUY)
+                .withIEXEventFlag(EventFlag.EVENT_PROCESSING_COMPLETE)
                 .withSymbol(SYMBOL)
-                .withIEXPrice(new IEXPrice(249000))
+                .withIEXPrice(new Price(249000))
                 .withSize(100)
                 .build();
         orderBook.priceLevelUpdate(firstBid);
@@ -112,20 +112,20 @@ public class IEXOrderBookTestCase {
 
     private void assertFirstStep() {
         final PriceLevel bestAskOffer = orderBook.getBestAskOffer();
-        assertThat(bestAskOffer.getPrice()).isEqualTo(new IEXPrice(251000));
+        assertThat(bestAskOffer.getPrice()).isEqualTo(new Price(251000));
         assertThat(bestAskOffer.getSize()).isEqualTo(100);
 
         final PriceLevel bestBidOffer = orderBook.getBestBidOffer();
-        assertThat(bestBidOffer.getPrice()).isEqualTo(new IEXPrice(250000));
+        assertThat(bestBidOffer.getPrice()).isEqualTo(new Price(250000));
         assertThat(bestBidOffer.getSize()).isEqualTo(100);
     }
 
     private void updateOrderBookWithProcessingEvent() {
-        final IEXPriceLevelUpdateMessage update = new IEXPriceLevelUpdateMessageDataBuilder()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
-                .withIEXEventFlag(IEXEventFlag.ORDER_BOOK_IS_PROCESSING_EVENT)
+        final PriceLevelUpdateMessage update = new IEXPriceLevelUpdateMessageDataBuilder()
+                .withIEXMessageType(DeepMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .withIEXEventFlag(EventFlag.ORDER_BOOK_IS_PROCESSING_EVENT)
                 .withSymbol(SYMBOL)
-                .withIEXPrice(new IEXPrice(251000))
+                .withIEXPrice(new Price(251000))
                 .withSize(0)
                 .build();
         orderBook.priceLevelUpdate(update);
@@ -133,20 +133,20 @@ public class IEXOrderBookTestCase {
 
     private void assertSecondStep() {
         final PriceLevel bestAskOffer = orderBook.getBestAskOffer();
-        assertThat(bestAskOffer.getPrice()).isEqualTo(new IEXPrice(251000));
+        assertThat(bestAskOffer.getPrice()).isEqualTo(new Price(251000));
         assertThat(bestAskOffer.getSize()).isEqualTo(100);
 
         final PriceLevel bestBidOffer = orderBook.getBestBidOffer();
-        assertThat(bestBidOffer.getPrice()).isEqualTo(new IEXPrice(250000));
+        assertThat(bestBidOffer.getPrice()).isEqualTo(new Price(250000));
         assertThat(bestBidOffer.getSize()).isEqualTo(100);
     }
 
     private void updateOrderBookWithProcessingComplete() {
-        final IEXPriceLevelUpdateMessage update = new IEXPriceLevelUpdateMessageDataBuilder()
-                .withIEXMessageType(IEXMessageType.PRICE_LEVEL_UPDATE_SELL)
-                .withIEXEventFlag(IEXEventFlag.EVENT_PROCESSING_COMPLETE)
+        final PriceLevelUpdateMessage update = new IEXPriceLevelUpdateMessageDataBuilder()
+                .withIEXMessageType(DeepMessageType.PRICE_LEVEL_UPDATE_SELL)
+                .withIEXEventFlag(EventFlag.EVENT_PROCESSING_COMPLETE)
                 .withSymbol(SYMBOL)
-                .withIEXPrice(new IEXPrice(252000))
+                .withIEXPrice(new Price(252000))
                 .withSize(0)
                 .build();
         orderBook.priceLevelUpdate(update);
@@ -154,11 +154,11 @@ public class IEXOrderBookTestCase {
 
     private void assertThirdStep() {
         final PriceLevel bestAskOffer = orderBook.getBestAskOffer();
-        assertThat(bestAskOffer.getPrice()).isEqualTo(new IEXPrice(253000));
+        assertThat(bestAskOffer.getPrice()).isEqualTo(new Price(253000));
         assertThat(bestAskOffer.getSize()).isEqualTo(100);
 
         final PriceLevel bestBidOffer = orderBook.getBestBidOffer();
-        assertThat(bestBidOffer.getPrice()).isEqualTo(new IEXPrice(250000));
+        assertThat(bestBidOffer.getPrice()).isEqualTo(new Price(250000));
         assertThat(bestBidOffer.getSize()).isEqualTo(100);
     }
 

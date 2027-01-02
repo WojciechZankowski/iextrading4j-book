@@ -5,7 +5,7 @@ import java.util.Iterator;
 import java.util.List;
 import pl.zankowski.iextrading4j.book.api.OrderBook;
 import pl.zankowski.iextrading4j.book.api.PriceLevel;
-import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
 
 class OrderBookPrinter {
 
@@ -85,7 +85,7 @@ class OrderBookPrinter {
         return output.toString();
     }
 
-    private static String printPrice(final IEXPrice iexPrice) {
+    private static String printPrice(final Price iexPrice) {
         return iexPrice.toString();
     }
 }

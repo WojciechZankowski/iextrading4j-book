@@ -1,12 +1,12 @@
 package pl.zankowski.iextrading4j.book.api;
 
-import pl.zankowski.iextrading4j.hist.api.field.IEXPrice;
+import pl.zankowski.iextrading4j.hist.api.field.Price;
 
 public class PriceLevelDataBuilder {
 
     private String symbol = "IBM";
     private long timestamp = 123456789L;
-    private IEXPrice price = new IEXPrice(12345);
+    private Price price = new Price(12345);
     private int size = 100;
 
     public static PriceLevel defaultPriceLevel() {
@@ -22,7 +22,7 @@ public class PriceLevelDataBuilder {
         return this;
     }
 
-    public PriceLevelDataBuilder withPrice(IEXPrice iexPrice) {
+    public PriceLevelDataBuilder withPrice(Price iexPrice) {
         this.price = iexPrice;
         return this;
     }
